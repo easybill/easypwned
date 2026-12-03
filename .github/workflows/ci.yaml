@@ -19,9 +19,10 @@ jobs:
           - { os: 'macos-latest', rust_target: 'aarch64-apple-darwin' }
     runs-on: "${{ matrix.container.os }}"
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@v7.0.1
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: stable
           targets: "${{ matrix.container.rust_target }}"
       - run: cargo install cross --locked
       - run: cross build --release --target ${{ matrix.container.rust_target }}
@@ -30,6 +31,8 @@ jobs:
     name: Test
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@v7.0.1
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
       - run: cargo test

@@ -18,9 +18,10 @@ jobs:
           - { os: 'macos-latest', rust_target: 'aarch64-apple-darwin' }
     runs-on: "${{ matrix.container.os }}"
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@v7.0.1
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: stable
           targets: "${{ matrix.container.rust_target }}"
       - run: cargo install cross --locked
       - run: cross build --release --target ${{ matrix.container.rust_target }}
@@ -29,7 +30,7 @@ jobs:
           cp target/${{ matrix.container.rust_target }}/release/easypwned target/${{ matrix.container.rust_target }}/release/easypwned_${{ matrix.container.rust_target }}
           cp target/${{ matrix.container.rust_target }}/release/easypwned_haveibeenpwned_downloader target/${{ matrix.container.rust_target }}/release/easypwned_haveibeenpwned_downloader_${{ matrix.container.rust_target }}
       - name: Prepare output artifact (easypwned)
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: easypwned-${{ matrix.container.rust_target }}
           path: |
@@ -42,11 +43,11 @@ jobs:
      needs: ["build"]
      steps:
        - name: download artifacts
-         uses: actions/download-artifact@v8
+         uses: actions/download-artifact@v8.0.2
          with:
            path: binaries
        - name: Release
-         uses: softprops/action-gh-release@v3
+         uses: softprops/action-gh-release@v3.0.5
          with:
            fail_on_unmatched_files: true
            files: |
@@ -63,18 +64,18 @@ jobs:
          - { os: 'ubuntu-24.04', arch: 'arm64', rust_target: 'aarch64-unknown-linux-musl' }
          - { os: 'ubuntu-24.04', arch: 'amd64', rust_target: 'x86_64-unknown-linux-musl' }
    steps:
-     - uses: actions/checkout@v7
-     - uses: docker/setup-buildx-action@v4
+     - uses: actions/checkout@v7.0.1
+     - uses: docker/setup-buildx-action@v4.4.1
        id: buildx
        with:
          install: true
      - name: Login to DockerHub
-       uses: docker/login-action@v4
+       uses: docker/login-action@v4.8.0
        with:
          username: ${{ secrets.DOCKERHUB_USERNAME }}
          password: ${{ secrets.DOCKERHUB_TOKEN }}
      - name: download artifacts
-       uses: actions/download-artifact@v8
+       uses: actions/download-artifact@v8.0.2
        with:
          path: binaries
      - name: Build and push
@@ -92,7 +93,7 @@ jobs:
     needs: ["docker_build"]
     steps:
       - name: Login to DockerHub
-        uses: docker/login-action@v4
+        uses: docker/login-action@v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
