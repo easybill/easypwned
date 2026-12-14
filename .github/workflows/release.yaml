@@ -47,7 +47,7 @@ jobs:
          with:
            path: binaries
        - name: Release
-         uses: softprops/action-gh-release@v3.0.5
+         uses: softprops/action-gh-release@v3.0.6
          with:
            fail_on_unmatched_files: true
            files: |
